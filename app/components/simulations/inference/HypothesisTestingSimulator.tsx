@@ -117,6 +117,7 @@ function runSimulation(
   };
 }
 
+
 function DistributionPlot({
   criticalValue,
   standardizedEffect,
@@ -150,7 +151,7 @@ function DistributionPlot({
         const y = density(x, location);
 
         points.push(
-          `${i === 0 ? "M" : "L"} ${xPosition(x)} ${yPosition(y)}`
+          `${i === 0 ? "M" : "L"} ${xPosition(x).toFixed(3)} ${yPosition(y).toFixed(3)}`
         );
       }
 

@@ -3208,14 +3208,13 @@ export default function InferencePage() {
     actually true. It is also called a false positive.
   </p>
 
-  <MathEquation equation={String.raw`\alpha = P(\text{Reject } H_0 \mid H_0 \text{ is true})`} />
+  <div className="mt-4 leading-8 text-[#526174]">
+  The probability of making a Type I error is denoted by
+  <MathEquation inline equation={String.raw`\alpha`} />.
+  It is controlled by choosing the significance level before
+  conducting the test.
+</div>
 
-  <p className="mt-4 leading-8 text-[#526174]">
-    The probability of making a Type I error is denoted by
-    <MathEquation inline equation={String.raw`\alpha`} />.
-    It is controlled by choosing the significance level before
-    conducting the test.
-  </p>
 
   <p className="mt-4 leading-8 text-[#526174]">
     For example, if a study uses a significance level of 0.05,

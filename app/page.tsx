@@ -123,9 +123,12 @@ export default function Home() {
                 Probability, distributions, estimation, hypothesis testing,
                 and the principles of statistical inference.
               </p>
-              <p className="mt-8 text-sm font-medium">
-                Explore foundations →
-              </p>
+              <Link
+  href="/knowledge"
+  className="mt-8 inline-block text-sm font-medium transition hover:text-[#9A7545]"
+>
+  Explore foundations →
+</Link>
             </article>
 
             <article className="bg-[#FAFAF7] p-8">

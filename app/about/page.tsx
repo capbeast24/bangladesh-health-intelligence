@@ -511,7 +511,7 @@ export default function AboutPage() {
         </div>
 
         <div className="border-t border-[#E5E3DC] py-5 text-center text-[10px] tracking-wide text-[#9299A0]">
-          © {new Date().getFullYear()} Bangladesh Health Intelligence. An
+          © {2026} Bangladesh Health Intelligence. An
           independent initiative.
         </div>
       </footer>

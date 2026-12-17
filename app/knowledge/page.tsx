@@ -100,10 +100,18 @@ export default function KnowledgePage() {
               </span>
 
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl">
+                
+<h2 className="font-serif text-2xl md:text-3xl">
   {topic.title === "Probability Theory" ? (
     <Link
       href="/knowledge/probability"
+      className="transition hover:text-[#9A7545]"
+    >
+      {topic.title} →
+    </Link>
+  ) : topic.title === "Statistical Inference" ? (
+    <Link
+      href="/knowledge/inference"
       className="transition hover:text-[#9A7545]"
     >
       {topic.title} →
@@ -112,6 +120,7 @@ export default function KnowledgePage() {
     topic.title
   )}
 </h2>
+
                 <p className="mt-4 max-w-md text-sm leading-7 text-[#687586]">
                   {topic.description}
                 </p>

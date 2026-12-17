@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type SignificanceLevel = 0.01 | 0.05 | 0.1;
 
@@ -282,22 +282,32 @@ export default function HypothesisTestingSimulator() {
 
   const [simulation, setSimulation] = useState(0);
 
-  const results = useMemo(
-    () =>
-      runSimulation(
-        sampleSize,
-        significanceLevel,
-        effectSize,
-        repetitions
-      ),
-    [
-      sampleSize,
-      significanceLevel,
-      effectSize,
-      repetitions,
-      simulation,
-    ]
+  const [results, setResults] = useState<SimulationResults>({
+  typeI: 0,
+  typeII: 0,
+  power: 0,
+  theoreticalTypeI: 0.05,
+  theoreticalPower: 0,
+  nullRejections: 0,
+  alternativeRejections: 0,
+});
+
+useEffect(() => {
+  const newResults = runSimulation(
+    sampleSize,
+    significanceLevel,
+    effectSize,
+    repetitions
   );
+
+  setResults(newResults);
+}, [
+  sampleSize,
+  significanceLevel,
+  effectSize,
+  repetitions,
+  simulation,
+]);
 
   const standardError = 15 / Math.sqrt(sampleSize);
 

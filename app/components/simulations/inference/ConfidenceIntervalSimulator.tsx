@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 type ConfidenceLevel = 90 | 95 | 99;
 
@@ -63,11 +63,18 @@ export default function ConfidenceIntervalSimulator() {
   const [repetitions, setRepetitions] = useState(100);
   const [simulation, setSimulation] = useState(0);
 
-  const intervals = useMemo(
-    () =>
-      generateIntervals(sampleSize, confidenceLevel, repetitions),
-    [sampleSize, confidenceLevel, repetitions, simulation]
+  const [intervals, setIntervals] = useState<Interval[]>([]);
+
+useEffect(() => {
+  const newIntervals = generateIntervals(
+    sampleSize,
+    confidenceLevel,
+    repetitions
   );
+
+  setIntervals(newIntervals);
+}, [sampleSize, confidenceLevel, repetitions, simulation]);
+
 
   const populationMean = 100;
 
@@ -77,7 +84,10 @@ export default function ConfidenceIntervalSimulator() {
 
   const missedCount = intervals.length - capturedCount;
 
-  const coverage = (capturedCount / repetitions) * 100;
+ const coverage =
+  intervals.length > 0
+    ? (capturedCount / intervals.length) * 100
+    : 0;
 
   return (
     <section className="mt-12 border border-[#DAD8CF] bg-white p-6 md:p-8">
